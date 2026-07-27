@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pour Gaby ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #fff5f7, #fce4ec);
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 500px;
+      padding: 45px 25px;
+      background: white;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+
+    .small-title {
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: #777;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 35px;
+      font-style: italic;
+      color: #8e294b;
+      margin-bottom: 20px;
+    }
+
+    .message {
+      font-size: 16px;
+      color: #777;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 14px 22px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #9b3155;
+      color: white;
+    }
+
+    #no {
+      background: white;
+      color: #333;
+      border: 1px solid #ccc;
+    }
+
+    .success {
+      display: none;
+    }
+
+    .heart {
+      font-size: 60px;
+      animation: heartbeat 1s infinite;
+    }
+
+    .success h2 {
+      font-family: Georgia, serif;
+      color: #8e294b;
+      font-size: 30px;
+    }
+
+    .success p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #555;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.2);
+      }
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 29px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div id="questionPage">
+
+      <div class="small-title">
+        Pour toi, Gaby ❤️
+      </div>
+
+      <h1>
+        Gaby, est-ce que<br>
+        tu peux me pardonner ?
+      </h1>
+
+      <div class="message">
+        Je suis vraiment désolé pour ce que j'ai fait.
+        Je reconnais mon erreur et je regrette sincèrement
+        de t'avoir blessé(e). ❤️
+
+        <br><br>
+
+        Je ne veux pas que cette situation nous éloigne.
+        J'espère que tu accepteras mes excuses.
+      </div>
+
+      <div class="buttons">
+        <button id="no">
+          Pas encore 😔
+        </button>
+
+        <button id="yes">
+          Oui, je pardonne ❤️
+        </button>
+      </div>
+
+    </div>
+
+
+    <div id="successPage" class="success">
+
+      <div class="heart">
+        ❤️
+      </div>
+
+      <h2>
+        Merci Gaby 🥹❤️
+      </h2>
+
+      <p>
+        Merci de m'avoir pardonné(e).
+
+        <br><br>
+
+        Je te promets de faire de mon mieux
+        pour ne plus refaire la même erreur.
+
+        <br><br>
+
+        Tu comptes énormément pour moi. ❤️
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    const yesButton = document.getElementById("yes");
+    const noButton = document.getElementById("no");
+
+    yesButton.addEventListener("click", function() {
+
+      document.getElementById("questionPage").style.display = "none";
+
+      document.getElementById("successPage").style.display = "block";
+
+      for (let i = 0; i < 30; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.innerHTML = "❤️";
+
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "-30px";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animation = "fall 3s linear forwards";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 3000);
+      }
+
+    });
+
+
+    noButton.addEventListener("click", function() {
+
+      const maxX = window.innerWidth - noButton.offsetWidth - 20;
+      const maxY = window.innerHeight - noButton.offsetHeight - 20;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noButton.style.position = "fixed";
+      noButton.style.left = randomX + "px";
+      noButton.style.top = randomY + "px";
+
+    });
+
+  </script>
+
+
+  <style>
+
+    @keyframes fall {
+
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+
+    }
+
+  </style>
+
+</body>
+</html>
